@@ -1,0 +1,18 @@
+github:
+  api:
+    base-url: https://api.github.com
+    token: ${GITHUB_TOKEN}          # Set via env variable: export GITHUB_TOKEN=ghp_your_token_here
+    per-page: 100                   # Max items per page (GitHub cap)
+    max-concurrency: 10             # Max concurrent repo-collaborator fetches
+
+spring:
+  application:
+    name: github-access-report
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.github.accessreport: DEBUG
+    org.springframework.web.reactive: INFO
